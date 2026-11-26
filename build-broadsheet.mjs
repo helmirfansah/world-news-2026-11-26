@@ -1,10 +1,9 @@
-// Builds broadsheet.html (1024x1024) for Thursday 26 November 2026.
+// Builds broadsheet.html (1024x1024) for Thursday 26 November 2026 — Round 2 Rank 1-10 polish.
 import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   BRIEFS,
-  KEY_NUMBERS,
   LEAD_STORIES,
   REGIONS,
   SECONDARY_STORIES,
@@ -64,12 +63,8 @@ const secHtml = SECONDARY_STORIES.map(
   </article>`,
 ).join('');
 
-const keyNumsHtml = KEY_NUMBERS.map(
-  (k) => `<div class="kn-cell"><span class="kn-v">${k.num}</span><span class="kn-l">${k.label}</span></div>`,
-).join('');
-
 const timelineHtml = TIMELINE.map(
-  (t) => `<div class="tl-row"><strong>${t.utc} UTC</strong> ${t.text}</div>`,
+  (t) => `<div class="tl-item"><strong>${t.utc} UTC</strong> ${t.text}</div>`,
 ).join('');
 
 const half = Math.ceil(BRIEFS.length / 2);
@@ -116,7 +111,7 @@ const html = `<!DOCTYPE html>
     padding: 4px 14px;
     display: flex;
     justify-content: space-between;
-    font-size: 9px;
+    font-size: 9.2px;
     font-weight: 800;
     letter-spacing: 0.08em;
   }
@@ -127,7 +122,7 @@ const html = `<!DOCTYPE html>
   }
   .masthead h1 {
     font-family: Georgia, "Times New Roman", serif;
-    font-size: 46px;
+    font-size: 47px;
     line-height: 1.0;
     font-weight: 900;
     letter-spacing: -0.01em;
@@ -137,7 +132,7 @@ const html = `<!DOCTYPE html>
   .subdeck {
     font-family: Georgia, serif;
     font-style: italic;
-    font-size: 11.5px;
+    font-size: 11.8px;
     color: #364452;
     margin-top: 2px;
   }
@@ -148,10 +143,11 @@ const html = `<!DOCTYPE html>
   }
   .reg-seg {
     color: #ffffff;
-    font-size: 7.8px;
+    font-size: 7.5px;
     font-weight: 800;
     text-align: center;
-    padding: 2.5px 2px;
+    padding: 2.5px 4px;
+    min-width: 52px;
     white-space: nowrap;
     overflow: hidden;
   }
@@ -169,7 +165,7 @@ const html = `<!DOCTYPE html>
   }
   .lead-art {
     position: relative;
-    height: 96px;
+    height: 98px;
     overflow: hidden;
     border-bottom: 1px solid #cfc5b4;
   }
@@ -212,14 +208,14 @@ const html = `<!DOCTYPE html>
   .b-clm { background: #b33228; }
   .lead-hl {
     font-family: Georgia, serif;
-    font-size: 15.5px;
+    font-size: 15.6px;
     line-height: 1.12;
     font-weight: 800;
     color: #111b24;
     margin-top: 3px;
   }
   .lead-p {
-    font-size: 9.2px;
+    font-size: 9.3px;
     line-height: 1.28;
     color: #2c3844;
     margin-top: 4px;
@@ -234,7 +230,7 @@ const html = `<!DOCTYPE html>
     display: grid;
     grid-template-columns: repeat(5, 1fr);
     gap: 7px;
-    margin-top: 7px;
+    margin-top: 6px;
   }
   .sec-card {
     background: #fffdf8;
@@ -285,31 +281,33 @@ const html = `<!DOCTYPE html>
     font-weight: 700;
     color: #697785;
   }
-  .kn-band {
+  .tl-strip {
     background: #172738;
     color: #f5f1e8;
-    padding: 6px 10px;
-    margin-top: 7px;
+    padding: 5px 10px;
+    margin-top: 6px;
     display: grid;
-    grid-template-columns: 74px repeat(4, 1fr);
-    gap: 10px;
+    grid-template-columns: 82px repeat(3, 1fr);
+    gap: 3px 10px;
     align-items: center;
   }
-  .kn-tag {
-    font-size: 8px;
+  .tl-title {
+    grid-row: span 2;
+    font-size: 8.2px;
     font-weight: 800;
     letter-spacing: 0.08em;
     color: #f3c442;
     line-height: 1.2;
+    border-right: 1px solid #354d66;
+    padding-right: 6px;
   }
-  .kn-cell { display: flex; flex-direction: column; border-left: 1px solid #30475e; padding-left: 8px; }
-  .kn-v { font-family: Georgia, serif; font-size: 16px; font-weight: 900; color: #ffffff; line-height: 1.05; }
-  .kn-l { font-size: 7.6px; color: #c4d3e0; line-height: 1.18; margin-top: 1px; }
+  .tl-item { font-size: 7.9px; color: #dde7f0; white-space: nowrap; overflow: hidden; }
+  .tl-item strong { color: #79c4eb; font-family: Consolas, monospace; margin-right: 3px; }
   .bottom-grid {
     display: grid;
-    grid-template-columns: 306px 1fr;
+    grid-template-columns: 300px 1fr;
     gap: 10px;
-    margin-top: 7px;
+    margin-top: 6px;
     align-items: start;
   }
   .sec-hdr {
@@ -324,36 +322,17 @@ const html = `<!DOCTYPE html>
     justify-content: space-between;
   }
   .sec-hdr span { color: #5b6978; font-weight: 600; letter-spacing: 0; }
-  .tl-box {
-    margin-top: 4px;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 2px 6px;
-    font-size: 7.4px;
-    color: #273440;
-  }
-  .tl-row strong { color: #b33228; font-family: Consolas, monospace; }
-  .date-box {
-    margin-top: 5px;
-    border: 1.2px solid #b33228;
-    background: #fcf4f2;
-    padding: 4px 6px;
-    font-size: 7.3px;
-    line-height: 1.26;
-    color: #2c2020;
-  }
-  .date-box strong { color: #a3251b; }
   .briefs-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 3px 10px;
+    gap: 2.5px 10px;
   }
   .brief-item {
     display: flex;
     align-items: flex-start;
     gap: 4px;
-    font-size: 8.05px;
-    line-height: 1.24;
+    font-size: 7.95px;
+    line-height: 1.23;
   }
   .b-dot {
     flex: 0 0 15px;
@@ -369,6 +348,27 @@ const html = `<!DOCTYPE html>
   }
   .b-txt { color: #1f2b36; }
   .b-txt strong { color: #111b24; }
+  .date-audit {
+    margin-top: 6px;
+    border: 1.4px solid #b33228;
+    background: #fcf4f2;
+    padding: 5px 8px;
+  }
+  .da-hdr {
+    font-size: 8.2px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    color: #a3251b;
+    margin-bottom: 2px;
+  }
+  .da-cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px 16px;
+    font-size: 7.6px;
+    color: #362424;
+    line-height: 1.28;
+  }
   .footer-bar {
     margin-top: 4px;
     border-top: 1px solid #c9bfab;
@@ -384,12 +384,12 @@ const html = `<!DOCTYPE html>
   <div class="sheet">
     <div class="top-strip">
       <span>THE WORLD IN ONE DAY</span>
-      <span>${totalStories} VERIFIED STORIES · 9 REGIONS · 16 FIELDS · THURSDAY 26 NOVEMBER 2026</span>
+      <span>${totalStories} VERIFIED STORIES · 9 REGIONS · 16 FIELDS · EVERY STORY FROM THURSDAY 26 NOVEMBER 2026</span>
     </div>
 
     <header class="masthead">
       <h1>Thursday <span>26 November 2026</span></h1>
-      <div class="subdeck">A nor’easter delays Macy’s 100th parade, EU leaders meet on budget &amp; Ukraine aid, and Bank of Korea hikes to 3.25%</div>
+      <div class="subdeck">A nor’easter delays Macy’s 100th parade, EU leaders clash on €45B Ukraine aid, and Bank of Korea hikes to 3.25%</div>
     </header>
 
     <div class="reg-bar">${regionSegs}</div>
@@ -398,18 +398,31 @@ const html = `<!DOCTYPE html>
 
     <section class="sec-grid">${secHtml}</section>
 
-    <section class="kn-band">
-      <div class="kn-tag">BY THE<br/>NUMBERS</div>
-      ${keyNumsHtml}
+    <section class="tl-strip">
+      <div class="tl-title">THE DAY<br/>IN UTC</div>
+      ${timelineHtml}
     </section>
 
     <section class="bottom-grid">
       <div>
         <div class="sec-hdr">WHERE IT HAPPENED <span>pins = stories 1–13</span></div>
         ${getWorldMapSvg([...LEAD_STORIES, ...SECONDARY_STORIES], regionColorMap)}
-        <div class="tl-box">${timelineHtml}</div>
-        <div class="date-box">
-          <strong>DATE CHECK — LEFT OUT (NOT 26 NOV):</strong> Cairo tanker fire (25 Nov) · US 301 tariff plan (25 Nov) · Shenzhou-24 docking (25 Nov) · Bangladesh wage rise (25 Nov) · Huawei verdict (24 Nov) · Nvidia surge (23 Nov).
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:6px;">
+          <div style="background:#fffdf8;border:1px solid #cfc5b4;padding:4px 6px;text-align:center;">
+            <div style="font-family:Georgia,serif;font-size:15px;font-weight:900;color:#b33228;line-height:1;">100th</div>
+            <div style="font-size:7px;color:#4a5866;margin-top:2px;line-height:1.15;">Macy’s first weather delay</div>
+          </div>
+          <div style="background:#fffdf8;border:1px solid #cfc5b4;padding:4px 6px;text-align:center;">
+            <div style="font-family:Georgia,serif;font-size:15px;font-weight:900;color:#1b6c75;line-height:1;">3.25%</div>
+            <div style="font-size:7px;color:#4a5866;margin-top:2px;line-height:1.15;">Bank of Korea 2-yr high</div>
+          </div>
+          <div style="background:#fffdf8;border:1px solid #cfc5b4;padding:4px 6px;text-align:center;">
+            <div style="font-family:Georgia,serif;font-size:15px;font-weight:900;color:#1f4e78;line-height:1;">€45B</div>
+            <div style="font-size:7px;color:#4a5866;margin-top:2px;line-height:1.15;">EU loan debate for Kyiv</div>
+          </div>
+        </div>
+        <div style="margin-top:5px;font-size:7.2px;color:#4b5966;line-height:1.3;">
+          <strong>Key regions:</strong> Americas (7) · Europe (8) · Middle East (6) · Asia (9) · Africa (3) · Oceania (1) · Global (2)
         </div>
       </div>
 
@@ -422,13 +435,25 @@ const html = `<!DOCTYPE html>
       </div>
     </section>
 
+    <section class="date-audit">
+      <div class="da-hdr">DATE CHECK — LEFT OUT (NOT THURSDAY 26 NOVEMBER)</div>
+      <div class="da-cols">
+        <div>✗ US Section 301 tariffs on 14 economies — announced 25 Nov</div>
+        <div>✗ Cairo ring road fuel tanker fire (31 dead) — 25 Nov</div>
+        <div>✗ Pakistan’s first astronaut docks at Tiangong — 25 Nov</div>
+        <div>✗ UK Ofgem +26% energy cap &amp; Bangladesh +36% wage — 25 Nov</div>
+        <div>✗ Huawei 10/12 US conviction &amp; Riyadh tower strike — 24 Nov</div>
+        <div>✗ Nvidia Jensen Huang surge (23 Nov) &amp; COP31 end (22 Nov)</div>
+      </div>
+    </section>
+
     <footer class="footer-bar">
-      <span>CONFIRMED = 2+ outlets · OFFICIAL = government/institution · REPORTED = named outlet · ONGOING = unfolding today · All scenes &amp; map are original SVG drawings</span>
-      <span>Sources: AP, Reuters, BBC, EU Council, Bank of Korea, NATO, FIDE, PIB, ASTMH · 26 Nov 2026</span>
+      <span>CONFIRMED = 2+ outlets · OFFICIAL = government/institution · REPORTED = named outlet · CLAIM = one side’s account · ONGOING = today · All scenes &amp; map are original SVG drawings</span>
+      <span>Sources: AP, Reuters, Guardian, EU Council, BOK, NATO, FIDE, PIB, ASTMH · 26 Nov 2026</span>
     </footer>
   </div>
 </body>
 </html>`;
 
 writeFileSync(join(here, 'broadsheet.html'), html, 'utf8');
-console.log(`Built broadsheet.html (${html.length} bytes, ${totalStories} stories)`);
+console.log(`Built Round 2 broadsheet.html (${html.length} bytes, ${totalStories} stories)`);
